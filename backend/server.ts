@@ -3,18 +3,18 @@ import './config/env';
 
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
-import { createUserRoutes } from './routes/user.routes';
+// import { createUserRoutes } from './routes/user.routes';
 import ErrorHandler from './utils/errorHandler';
 
 // Debug environment variables after loading
 console.log('🔍 Environment Variables Debug:');
-console.log('Project ID:', process.env.FIREBASE_PROJECT_ID ? '✅ Loaded' : '❌ Missing');
-console.log('API Key:', process.env.FIREBASE_API_KEY ? '✅ Loaded' : '❌ Missing');
-console.log('Auth Domain:', process.env.FIREBASE_AUTH_DOMAIN ? '✅ Loaded' : '❌ Missing');
-console.log('Private Key:', process.env.FIREBASE_PRIVATE_KEY ? '✅ Loaded' : '❌ Missing');
+console.log('Project ID:', process.env['FIREBASE_PROJECT_ID'] ? '✅ Loaded' : '❌ Missing');
+console.log('API Key:', process.env['FIREBASE_API_KEY'] ? '✅ Loaded' : '❌ Missing');
+console.log('Auth Domain:', process.env['FIREBASE_AUTH_DOMAIN'] ? '✅ Loaded' : '❌ Missing');
+console.log('Private Key:', process.env['FIREBASE_PRIVATE_KEY'] ? '✅ Loaded' : '❌ Missing');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env['PORT'] || 3001;
 
 // Middleware
 app.use(cors());
@@ -28,8 +28,8 @@ app.get('/health', (req, res) => {
 		timestamp: new Date().toISOString(),
 		service: 'Folio.dev Backend API',
 		firebase: {
-			projectId: process.env.FIREBASE_PROJECT_ID,
-			authDomain: process.env.FIREBASE_AUTH_DOMAIN
+			projectId: process.env['FIREBASE_PROJECT_ID'],
+			authDomain: process.env['FIREBASE_AUTH_DOMAIN']
 		}
 	});
 });
@@ -56,8 +56,8 @@ app.listen(PORT, () => {
 	console.log(`🚀 Server running on port ${PORT}`);
 	console.log(`📊 Health check: http://localhost:${PORT}/health`);
 	console.log(`👥 Users API: http://localhost:${PORT}/api/users`);
-	console.log(`🔥 Firebase Project: ${process.env.FIREBASE_PROJECT_ID ? '✅ Connected' : '❌ Missing'}`);
-	console.log(`🔑 Firebase Auth: ${process.env.FIREBASE_AUTH_DOMAIN ? '✅ Ready' : '❌ Missing'}`);
+	console.log(`🔥 Firebase Project: ${process.env['FIREBASE_PROJECT_ID'] ? '✅ Connected' : '❌ Missing'}`);
+	console.log(`🔑 Firebase Auth: ${process.env['FIREBASE_AUTH_DOMAIN'] ? '✅ Ready' : '❌ Missing'}`);
 });
 
 export default app;
