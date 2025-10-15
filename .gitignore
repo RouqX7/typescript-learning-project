@@ -1,0 +1,103 @@
+# Dependencies
+node_modules/
+*/node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Environment variables - CRITICAL: Never commit these!
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+backend/.env*
+frontend/.env*
+
+# Firebase
+firebase-debug.log
+firebase-debug.*.log
+.firebase/
+firestore-debug.log
+firestore.indexes.json
+firestore.rules
+storage.rules
+database.rules.json
+ui-debug.log
+
+# Firebase Admin SDK - CRITICAL: Never commit service account keys!
+serviceAccountKey.json
+*-firebase-adminsdk-*.json
+firebase-service-account.json
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+backend/dist/
+frontend/build/
+frontend/dist/
+
+# TypeScript
+*.js.map
+*.d.ts.map
+
+# Testing
+coverage/
+.nyc_output/
+backend/coverage/
+frontend/coverage/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Package manager
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Debug
+.vscode-test/
+
+# Misc
+.cache/
+.parcel-cache/
+.next/
+out/
+
