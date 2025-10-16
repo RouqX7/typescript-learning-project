@@ -11,7 +11,8 @@ console.log('🔍 Environment Variables Debug:');
 console.log('Project ID:', process.env['FIREBASE_PROJECT_ID'] ? '✅ Loaded' : '❌ Missing');
 console.log('API Key:', process.env['FIREBASE_API_KEY'] ? '✅ Loaded' : '❌ Missing');
 console.log('Auth Domain:', process.env['FIREBASE_AUTH_DOMAIN'] ? '✅ Loaded' : '❌ Missing');
-console.log('Private Key:', process.env['FIREBASE_PRIVATE_KEY'] ? '✅ Loaded' : '❌ Missing');
+console.log('Storage Bucket:', process.env['FIREBASE_STORAGE_BUCKET'] ? '✅ Loaded' : '❌ Missing');
+console.log('App ID:', process.env['FIREBASE_APP_ID'] ? '✅ Loaded' : '❌ Missing');
 
 const app = express();
 const PORT = process.env['PORT'] || 3001;

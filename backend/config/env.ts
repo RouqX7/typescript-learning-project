@@ -8,11 +8,12 @@ dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
 // Verify required environment variables
 const requiredEnvVars = [
 	'FIREBASE_PROJECT_ID',
-	'FIREBASE_PRIVATE_KEY',
-	'FIREBASE_CLIENT_EMAIL',
 	'FIREBASE_API_KEY',
 	'FIREBASE_AUTH_DOMAIN',
-	'FIREBASE_STORAGE_BUCKET'
+	'FIREBASE_STORAGE_BUCKET',
+	'FIREBASE_MESSAGING_SENDER_ID',
+	'FIREBASE_APP_ID',
+	'FIREBASE_MEASUREMENT_ID'
 ];
 
 const missingVars = requiredEnvVars.filter(varName => !process.env[varName]);
